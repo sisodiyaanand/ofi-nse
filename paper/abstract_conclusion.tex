@@ -1,0 +1,21 @@
+% ---- New abstract text ----
+Backtests of passive market making depend on their fill model. Using Tardis
+order-book snapshots and trades for Binance perpetual futures, we show that a
+depth-imbalance skew rule is profitable for BTC under a naive fill model
+($+341$ USDT on five held-out days) but loses about 191 USDT under a tick- and
+queue-aware model. Two frozen tests on BTC and ETH did not confirm an
+improvement over a volume-matched quoter in both assets. A third, on four
+other assets, supported a pooled improvement of $0.108$ bps per fill. However,
+a time-shifted placebo signal reproduces about 80\% of it. An exploratory
+decomposition traces most of this artifact to signal-dependent widening, while
+skewing alone shows a small signal-specific improvement of about $0.028$ bps.
+We recommend reporting fill-model sensitivity, volume-matched baselines and
+placebo signals.
+
+% ---- New conclusion text ----
+Naive fill assumptions can reverse the sign of a simulated market-making
+result. A volume-matched baseline is not enough: a signal with broken timing
+can also beat it, here mainly through widening. Skewing quotes with depth
+imbalance shows a small signal-specific effect on four assets, but this comes
+from an exploratory analysis and needs a new frozen test. We do not claim a
+tradable strategy.

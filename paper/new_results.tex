@@ -1,0 +1,46 @@
+% Insert before \section{Discussion}
+\section{Follow-up Tests}
+\subsection{Second frozen test (protocol v2)}
+We froze the per-fill hypothesis from the post-hoc analysis and tested it on
+ten further days per asset (2--10 October 2026 and 1 November 2026). The
+difference against a fill-matched thinned quoter was $+0.004$ bps per fill
+for BTC (95\% CI $[-0.039,+0.045]$) and $+0.075$ for ETH
+($[+0.028,+0.123]$). The hypothesis required both lower bounds to be positive,
+so it was \emph{not confirmed}.
+
+\subsection{Out-of-asset test (protocol v3)}
+The same configuration was then tested on SOL, BNB, XRP and DOGE perpetuals
+(23 first-of-month days each, January 2025 to November 2026, 100 USDT per
+fill, protocol committed before download). The pooled difference was $+0.108$
+bps per fill (95\% CI $[+0.099,+0.116]$), so the primary hypothesis was
+supported under its pre-specified metric.
+
+\subsection{Placebo check (exploratory)}
+We shifted the signal in time, which keeps its distribution and
+autocorrelation but breaks its alignment with returns. The shifted signal
+reproduced most of the effect (Table~\ref{tab:placebo}). This check was
+planned after the v3 result; the six-shift decomposition was added after
+seeing a first three-shift placebo run. Pooled over the four v3 assets, only
+about 20\% of the difference ($+0.021$ bps) is specific to signal timing. For
+BTC and ETH the placebo exceeds the real signal. The thinned baseline therefore
+does not isolate predictive skill. We have not tested why.
+
+\begin{table}[t]
+\caption{Real minus placebo, bps per fill (model C, zero fee, six time shifts,
+day-cluster bootstrap). BTC and ETH use 35 days, other assets 23.}
+\label{tab:placebo}
+\small
+\begin{tabular}{lrrr}
+\toprule
+Asset & Real & Placebo & Real $-$ placebo [95\% CI]\\
+\midrule
+BTC & $+0.037$ & $+0.065$ & $-0.028$ $[-0.050,-0.009]$\\
+ETH & $+0.065$ & $+0.089$ & $-0.024$ $[-0.037,-0.012]$\\
+SOL & $+0.059$ & $+0.041$ & $+0.017$ $[+0.006,+0.030]$\\
+BNB & $+0.121$ & $+0.113$ & $+0.008$ $[-0.013,+0.029]$\\
+XRP & $+0.127$ & $+0.102$ & $+0.024$ $[+0.011,+0.040]$\\
+DOGE & $+0.135$ & $+0.103$ & $+0.032$ $[+0.021,+0.044]$\\
+v3 pooled & $+0.108$ & $+0.087$ & $+0.021$ $[+0.012,+0.031]$\\
+\bottomrule
+\end{tabular}
+\end{table}
